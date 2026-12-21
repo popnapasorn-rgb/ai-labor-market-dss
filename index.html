@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI & Thai Labor Market Simulator</title>
+<style>
+:root{--ink:#17243b;--muted:#64748b;--blue:#2457a7;--pale:#eef4ff;--line:#dce4ef;--bg:#f5f7fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,#173b72,#2f69b6);color:white;padding:28px 18px}
+.wrap{max-width:1050px;margin:auto;padding:0 16px}h1{font-size:clamp(1.5rem,4vw,2.25rem);margin:0 0 6px}header p{margin:0;color:#e5efff}
+main{padding:22px 0 44px}.intro,.panel,.result,.note{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:16px}
+h2{font-size:1.2rem;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{display:flex;justify-content:space-between;font-weight:650;margin-bottom:5px}input[type=range]{width:100%;accent-color:var(--blue)}.value{color:var(--blue);font-variant-numeric:tabular-nums}
+.small{font-size:.9rem;color:var(--muted)}button{border:0;border-radius:10px;padding:11px 17px;font-weight:700;cursor:pointer;background:var(--blue);color:white}button.secondary{background:#e8eef8;color:#173b72}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.metric{background:#f4f7fc;border:1px solid var(--line);border-radius:12px;padding:14px}.metric b{display:block;font-size:1.8rem;color:var(--blue);font-variant-numeric:tabular-nums}.metric span{font-size:.9rem;color:var(--muted)}
+.bar{height:12px;border-radius:9px;background:#e6ebf3;overflow:hidden;margin:7px 0 12px}.bar i{display:block;height:100%;background:#3977c9;width:0}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left}th{background:#f3f6fb}
+.note{background:#fffaf0;border-color:#f0dfb5}.note h2{color:#79551a}
+footer{padding:18px;color:var(--muted);text-align:center;font-size:.85rem}
+@media(max-width:520px){.intro,.panel,.result,.note{padding:14px}table{font-size:.8rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>AI & Thai Labor Market Simulator</h1><p>เครื่องมือจำลองสถานการณ์ AI กับตลาดแรงงานไทย</p></div></header>
+<main class="wrap">
+<section class="intro">
+<h2>วัตถุประสงค์</h2>
+<p>เครื่องมือนี้ช่วยทดลองว่า เมื่อการนำ AI มาใช้เพิ่มขึ้น ความเสี่ยงที่งานบางส่วนจะเปลี่ยนแปลง และทักษะ AI ของแรงงานแตกต่างกัน ผลลัพธ์เชิงดัชนีด้านโอกาสค่าจ้าง ความเสี่ยงการเปลี่ยนผ่านของการจ้างงาน และแรงกดดันด้านความเหลื่อมล้ำจะเปลี่ยนอย่างไร</p>
+<p class="small">ปรับตัวเลื่อนแล้วกด “คำนวณสถานการณ์” เพื่อดูผลลัพธ์ใหม่</p>
+</section>
+<section class="panel">
+<h2>1. กำหนดสมมติฐาน (0–100)</h2>
+<div class="grid">
+<div><label for="a">การนำ AI มาใช้ <span class="value" id="av">53.7</span></label><input id="a" type="range" min="0" max="100" step="0.1" value="53.7"><p class="small">สัดส่วนสมมติของระดับการนำ AI มาใช้ในสถานการณ์</p></div>
+<div><label for="e">การสัมผัสงานกับ AI <span class="value" id="ev">50</span></label><input id="e" type="range" min="0" max="100" value="50"><p class="small">ระดับที่ลักษณะงานมีโอกาสถูก AI เปลี่ยนแปลง</p></div>
+<div><label for="k">ทักษะ AI ของแรงงาน <span class="value" id="kv">50</span></label><input id="k" type="range" min="0" max="100" value="50"><p class="small">ระดับทักษะ AI ตั้งต้นของแรงงานในแบบจำลอง</p></div>
+<div><label for="t">ความครอบคลุมการฝึกอบรม <span class="value" id="tv">20</span></label><input id="t" type="range" min="0" max="100" value="20"><p class="small">สัดส่วนสมมติของแรงงานที่ได้รับการฝึกอบรม</p></div>
+</div>
+<div class="actions"><button id="run">คำนวณสถานการณ์</button><button class="secondary" id="reset">รีเซ็ตค่าเริ่มต้น</button></div>
+</section>
+<section class="result">
+<h2>2. ผลการจำลอง</h2>
+<div class="cards">
+<div class="metric"><span>ดัชนีโอกาสด้านค่าจ้าง (W)</span><b id="w">—</b><div class="bar"><i id="wb"></i></div><span id="wt">—</span></div>
+<div class="metric"><span>ดัชนีความเสี่ยงการเปลี่ยนผ่านงาน (J)</span><b id="j">—</b><div class="bar"><i id="jb"></i></div><span id="jt">—</span></div>
+<div class="metric"><span>ดัชนีแรงกดดันความเหลื่อมล้ำ (I)</span><b id="i">—</b><div class="bar"><i id="ib"></i></div><span id="it">—</span></div>
+</div>
+<p class="small" id="explain" aria-live="polite"></p>
+</section>
+<section class="result">
+<h2>3. เปรียบเทียบสถานการณ์ระดับการนำ AI มาใช้</h2>
+<p class="small">คงค่าการสัมผัสงาน ทักษะ AI และการฝึกอบรมตามค่าที่เลือก แล้วเปลี่ยนเฉพาะระดับการนำ AI มาใช้</p>
+<div style="overflow-x:auto"><table><thead><tr><th>สถานการณ์</th><th>การนำ AI มาใช้</th><th>W</th><th>J</th><th>I</th></tr></thead><tbody id="scenarios"></tbody></table></div>
+</section>
+<section class="note">
+<h2>ข้อสมมติและข้อจำกัดของแบบจำลอง</h2>
+<ul>
+<li>ผลลัพธ์เป็นดัชนีเชิงสถานการณ์ 0–100 ไม่ใช่ค่าจ้างจริง อัตราว่างงาน หรือค่าสัมประสิทธิ์ Gini</li>
+<li>สมการและน้ำหนักเป็นสมมติฐานเพื่อการเรียนรู้ ไม่ได้ประมาณจากข้อมูลสำรวจแรงงานจริง</li>
+<li>ตัวเลข 53.7% ใช้เป็นค่าตั้งต้นอ้างอิงตัวอย่างการนำ AI ไปใช้ในระดับองค์กร ไม่ใช่สัดส่วนแรงงานที่ถูก AI แทนที่</li>
+<li>แบบจำลองไม่สามารถยืนยันเหตุและผล และไม่ควรใช้เป็นคำพยากรณ์อย่างเป็นทางการ</li>
+<li>ผลการจำลองไม่ใช่ผลสำรวจจริงของประชากรไทย</li>
+</ul>
+</section>
+<section class="intro"><h2>วิธีใช้งาน</h2><ol><li>เลื่อนตัวแปรทั้ง 4 ตามสถานการณ์ที่ต้องการทดลอง</li><li>กดคำนวณสถานการณ์</li><li>อ่านค่าดัชนีและเปรียบเทียบตารางสถานการณ์</li><li>กดรีเซ็ตเพื่อกลับไปยังค่าเริ่มต้น</li></ol><p class="small">ผู้พัฒนา: นักศึกษา ECON408 | โครงงาน Decision Support System (DSS)</p></section>
+</main>
+<footer>AI & Thai Labor Market Simulator · Educational scenario model</footer>
+<script>
+const $=id=>document.getElementById(id);
+const ids=['a','e','k','t'];
+function clamp(x){return Math.max(0,Math.min(100,x))}
+function calc(A,E,K,T){
+ const Ke=K+(100-K)*T/100, a=A/100;
+ const W=clamp(50+0.4*a*(Ke-50)-0.15*a*(E-50));
+ const J=clamp(50+0.6*A*E/100-0.35*A*Ke/100);
+ const I=clamp(50+0.5*A*(100-Ke)/100-0.25*T);
+ return {W,J,I,Ke};
+}
+function current(){return {A:+$('a').value,E:+$('e').value,K:+$('k').value,T:+$('t').value}}
+function render(){
+ const p=current(),r=calc(p.A,p.E,p.K,p.T);
+ ids.forEach(id=>$(id+'v').textContent=$(id).value);
+ [['w','W','wb','wt'],['j','J','jb','jt'],['i','I','ib','it']].forEach(([el,key,bar,txt])=>{
+  $(el).textContent=r[key].toFixed(2);$(bar).style.width=r[key]+'%';
+  $(txt).textContent=r[key]>=60?'ระดับค่อนข้างสูง':r[key]>=45?'ระดับปานกลาง':'ระดับค่อนข้างต่ำ';
+ });
+ $('explain').textContent='ทักษะ AI หลังคำนึงถึงการฝึกอบรม (K*) = '+r.Ke.toFixed(2)+' คะแนน จากสมมติฐานชุดนี้ ค่า W สูงหมายถึงโอกาสด้านค่าจ้างในเชิงดัชนีสูงขึ้น ค่า J สูงหมายถึงความเสี่ยงการเปลี่ยนผ่านของงานสูงขึ้น และค่า I สูงหมายถึงแรงกดดันด้านความเหลื่อมล้ำสูงขึ้น';
+ const rows=[['ต่ำ (อ้างอิงตัวอย่างปี 2024)',17.8],['ปานกลาง (อ้างอิงตัวอย่างปี 2026)',53.7],['สูง (สมมติฐาน)',80]];
+ $('scenarios').innerHTML=rows.map(([name,A])=>{const z=calc(A,p.E,p.K,p.T);return `<tr><td>${name}</td><td>${A.toFixed(1)}%</td><td>${z.W.toFixed(2)}</td><td>${z.J.toFixed(2)}</td><td>${z.I.toFixed(2)}</td></tr>`}).join('');
+}
+ids.forEach(id=>$(id).addEventListener('input',()=>$(id+'v').textContent=$(id).value));
+$('run').addEventListener('click',render);
+$('reset').addEventListener('click',()=>{['53.7','50','50','20'].forEach((v,i)=>$(ids[i]).value=v);render()});
+render();
+</script>
+</body></html>
