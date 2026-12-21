@@ -112,6 +112,49 @@ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94rem}th,td{b
 <p>J = 50 + 0.6AE/100 − 0.35AK*/100</p>
 <p>I = 50 + 0.5A(100 − K*)/100 − 0.25T</p>
 <p class="small">ผลลัพธ์ถูกจำกัดให้อยู่ในช่วง 0–100 ค่าฐาน 50 และน้ำหนักในสมการเป็นสมมติฐานเพื่อการสาธิต ไม่ใช่ค่าที่ประมาณจากแบบสอบถามหรือค่าสัมประสิทธิ์ OLS ในส่วนผลการวิเคราะห์</p>
+ <div class="card" id="submission">
+
+  <h3>ส่งผลการทดลอง DSS</h3>
+
+  <p>กรุณากรอกชื่อและข้อมูลเพื่อบันทึกผลการทดลองลง Google Sheets</p>
+
+  <div class="control">
+
+    <label for="studentName">ชื่อผู้ทดลอง</label>
+
+    <input id="studentName" type="text" placeholder="กรอกชื่อ-นามสกุล">
+
+  </div>
+
+  <div class="control">
+
+    <label for="studentId">รหัสนักศึกษา (ถ้ามี)</label>
+
+    <input id="studentId" type="text" placeholder="กรอกรหัสนักศึกษา">
+
+  </div>
+
+  <div class="control">
+
+    <label for="reflection">ความคิดเห็นหลังทดลอง</label>
+
+    <textarea id="reflection" rows="3" placeholder="ผลที่ได้จากการทดลองเป็นอย่างไร"></textarea>
+
+  </div>
+
+  <label>
+
+    <input id="consent" type="checkbox">
+
+    ยินยอมให้บันทึกผลการทดลองเพื่อใช้ในการเรียนและประเมินผล
+
+  </label>
+
+  <button type="button" id="submitDSS">ส่งผลการทดลอง</button>
+
+  <p id="submitStatus" aria-live="polite"></p>
+
+</div>
 </section>
 
 <section class="card" id="conclusion">
@@ -162,6 +205,71 @@ $('scenario').addEventListener('change',e=>{
 });
 $('reset').addEventListener('click',()=>{Object.entries(defaults).forEach(([k,v])=>$(k).value=v);$('scenario').value='mid';calc()});
 calc();
+ 
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz9A_adGvenY1i4sYs5sn8USIslzC4YLypzrR-T7VKphdIOrEmWUKAztVolmTMKaXVL/exec";
+
+$('submitDSS').addEventListener('click', async () => {
+  const status = $('submitStatus');
+  const name = $('studentName').value.trim();
+  const studentId = $('studentId').value.trim();
+  const reflection = $('reflection').value.trim();
+  const consent = $('consent').checked;
+
+  if (!name) {
+    status.textContent = 'กรุณากรอกชื่อผู้ทดลอง';
+    return;
+  }
+
+  if (!consent) {
+    status.textContent = 'กรุณายินยอมก่อนส่งข้อมูล';
+    return;
+  }
+
+  calc();
+
+  const A = Number($('a').value);
+  const E = Number($('e').value);
+  const K = Number($('k').value);
+  const T = Number($('t').value);
+  const Ks = K + (100 - K) * T / 100;
+
+  const payload = {
+    name: name,
+    studentId: studentId,
+    reflection: reflection,
+    consent: consent,
+    inputs: {
+      aiAdoption: A,
+      taskExposure: E,
+      aiSkills: K,
+      trainingCoverage: T
+    },
+    outputs: {
+      effectiveSkills: Ks,
+      wageOpportunityIndex: Number($('w').textContent),
+      employmentTransitionRiskIndex: Number($('j').textContent),
+      inequalityPressureIndex: Number($('i').textContent)
+    }
+  };
+
+  status.textContent = 'กำลังส่งข้อมูล...';
+
+  try {
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    status.textContent =
+      'ส่งคำขอแล้ว กรุณาตรวจสอบ Google Sheets เพื่อยืนยันการบันทึก';
+  } catch (error) {
+    status.textContent = 'ส่งข้อมูลไม่สำเร็จ กรุณาลองอีกครั้ง';
+  }
+});
 </script>
 </body>
 </html>
