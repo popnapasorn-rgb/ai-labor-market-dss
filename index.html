@@ -428,8 +428,7 @@ document.getElementById("submitEval").addEventListener("click", async () => {
       body: JSON.stringify(payload)
     });
 
-showToast("ส่งแบบประเมินเรียบร้อยแล้ว! ขอบคุณที่ร่วมทดลองใช้งาน AI Ready DSS 💙");
-  } catch (error) {
+showToast("ส่งแบบประเมินเรียบร้อยแล้ว");  } catch (error) {
     showToast("ส่งข้อมูลไม่สำเร็จ กรุณาลองใหม่");
   }
 });
