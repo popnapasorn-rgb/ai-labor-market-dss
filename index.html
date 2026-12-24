@@ -123,23 +123,31 @@ textarea{width:100%;min-height:78px;border:1px solid var(--line);border-radius:9
 <input id="studentId" required maxlength="40" placeholder="กรอกรหัสผู้ทดลอง">
 </div>
 
+
 <button class="primary wide" type="button" onclick="
-  const name = document.getElementById('fullName').value.trim();
-  const sid = document.getElementById('studentId').value.trim();
-  window.participant = name;
+const name = document.getElementById('fullName').value.trim();
+const sid = document.getElementById('studentId').value.trim();
+
+if (!name || !sid) {
+  alert('กรุณากรอกชื่อและรหัสให้ครบ');
+  return;
+}
+
+window.participant = name;
 window.studentId = sid;
 
-localStorage.setItem("aiReadyParticipant", name);
-localStorage.setItem("aiReadyStudentId", sid);
+localStorage.setItem('aiReadyParticipant', name);
+localStorage.setItem('aiReadyStudentId', sid);
 
-  if (!name || !sid) {
-    alert('กรุณากรอกชื่อและรหัสให้ครบ');
-  } else {
-    document.getElementById('loginScreen').classList.add('hidden');
-    document.getElementById('dashboard').classList.remove('hidden');
-    document.getElementById('userChip').textContent = name + ' (' + sid + ')';
-  }
-">ไปต่อ (เริ่มใช้งาน) →</button>
+document.getElementById('loginScreen').classList.add('hidden');
+document.getElementById('dashboard').classList.remove('hidden');
+document.getElementById('userChip').textContent = name + ' (' + sid + ')';
+
+window.scrollTo(0, 0);
+">
+ไปต่อ (เริ่มใช้งาน) →
+</button>
+
 </form>
 <p class="note">ข้อมูลนี้ใช้เพื่อระบุผู้ทดลองและเชื่อมโยงผลการประเมินเท่านั้น</p>
 </div>
