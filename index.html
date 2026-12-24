@@ -1,396 +1,381 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="รายงานวิจัยและระบบสนับสนุนการตัดสินใจเรื่อง AI กับตลาดแรงงานไทย">
-<title>AI กับตลาดแรงงานไทย | รายงานวิจัยและ DSS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Ready DSS</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-:root{--navy:#12345a;--blue:#2563a6;--sky:#eaf3fb;--ink:#172b43;--muted:#607187;--line:#dce5ef;--bg:#f5f8fc;--white:#fff;--gold:#fff5d8;--green:#eaf7ef}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;line-height:1.75}
-header{background:linear-gradient(120deg,#12345a,#2563a6);color:#fff;padding:34px 18px 28px}
-.wrap{max-width:1080px;margin:auto;padding:0 16px}header h1{font-size:clamp(1.55rem,4vw,2.5rem);line-height:1.35;margin:8px 0}header p{margin:8px 0 0;color:#e8f2ff}.eyebrow{font-size:.9rem;letter-spacing:.03em;color:#cfe4ff}
-nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding:10px max(14px,calc((100% - 1080px)/2))}
-nav a{display:inline-block;color:var(--navy);text-decoration:none;font-weight:650;padding:7px 11px;border-radius:8px;font-size:.92rem}nav a:hover{background:var(--sky)}
-main{padding:22px 0 50px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 18px;box-shadow:0 4px 16px rgba(24,55,88,.045)}
-h2{font-size:1.4rem;color:var(--navy);margin:0 0 12px}h3{font-size:1.08rem;color:var(--navy);margin:18px 0 8px}.lead{font-size:1.08rem}.tag{display:inline-block;background:var(--sky);color:var(--blue);padding:3px 10px;border-radius:99px;font-size:.82rem;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.mini{background:#f7faff;border:1px solid var(--line);border-radius:12px;padding:14px}.mini strong{display:block;color:var(--navy);font-size:1.05rem}
-.note{background:var(--gold);border-left:4px solid #e2b64c;padding:13px 15px;border-radius:8px;margin:14px 0}.good{background:var(--green);border-left:4px solid #42a66a;padding:13px 15px;border-radius:8px;margin:14px 0}
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#edf4fb;color:var(--navy)}
-.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin:16px 0}.control{background:#f8fbff;border:1px solid var(--line);border-radius:12px;padding:14px}.control label{display:flex;justify-content:space-between;gap:10px;font-weight:700}.control output{color:var(--blue)}input[type=range]{width:100%;accent-color:var(--blue);margin:14px 0 5px}select,button{font:inherit}select{padding:9px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink)}button{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer}button.secondary{background:#eaf1f8;color:var(--navy)}.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.metric{background:#f4f8fd;border:1px solid var(--line);border-radius:12px;padding:16px}.metric span{display:block;color:var(--muted);font-size:.9rem}.metric strong{display:block;font-size:1.8rem;color:var(--navy)}.barrow{display:grid;grid-template-columns:115px 1fr 48px;gap:9px;align-items:center;margin:12px 0}.track{height:13px;background:#e7edf5;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#4c8bc5,#174c83);border-radius:99px}
-.small{font-size:.9rem;color:var(--muted)}.source{font-size:.9rem;color:var(--muted)}footer{text-align:center;padding:24px;color:var(--muted);font-size:.9rem}
-@media(max-width:600px){.card{padding:17px}.barrow{grid-template-columns:95px 1fr 42px;font-size:.88rem}table{font-size:.85rem}th,td{padding:7px}}
+:root{--blue:#2563eb;--navy:#172554;--ink:#172033;--muted:#64748b;--line:#dbe4f0;--bg:#f3f6fb;--soft:#eff6ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:system-ui,sans-serif;color:var(--ink)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.login-screen{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#172554dd,#0f172acc)}
+.login-card{width:min(100%,460px);background:white;border-radius:18px;padding:30px;box-shadow:0 24px 70px #02061755}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;color:var(--navy)}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--blue);color:white;display:grid;place-items:center;font-weight:900}
+.login-card h1{font-size:24px;margin:22px 0 6px}
+.sub{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 22px}
+.field{display:grid;gap:7px;margin:15px 0}
+.field label{font-size:14px;font-weight:700}
+.field input{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:13px 14px}
+.primary{background:var(--blue);border:0;color:white;padding:13px 18px;border-radius:10px;font-weight:750}
+.primary:hover{background:#1d4ed8}
+.wide{width:100%}
+.note{font-size:12px;color:var(--muted);margin-top:14px}
+.topbar{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top-inner{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.user-chip{background:var(--soft);color:#1e40af;border-radius:30px;padding:9px 13px;font-size:13px;font-weight:700}
+.wrap{max-width:1180px;margin:28px auto;padding:0 22px 50px}
+.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:20px}
+.heading h1{font-size:27px;margin:0 0 6px}
+.heading p{margin:0;color:var(--muted);font-size:14px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.metric,.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 5px #0f172a08}
+.metric{padding:18px;text-align:center}
+.metric .label{font-size:13px;color:var(--muted);font-weight:650}
+.metric strong{display:block;font-size:29px;margin:5px 0;color:var(--navy)}
+.metric small{color:var(--muted)}
+.layout{display:grid;grid-template-columns:1fr 1.05fr;gap:16px;margin-bottom:16px}
+.panel{padding:20px}
+.panel h2{font-size:19px;margin:0 0 5px}
+.panel .desc{font-size:13px;color:var(--muted);margin:0 0 18px;line-height:1.5}
+.skill{margin:17px 0}
+.skill-head{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:650;margin-bottom:8px}
+.skill input[type=range]{width:100%;accent-color:var(--blue)}
+.range-value{color:var(--blue)}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.pill{font-size:11px;background:#eff6ff;color:#1d4ed8;border-radius:20px;padding:5px 9px;font-weight:700}
+.course-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.course{border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;gap:9px;align-items:flex-start;cursor:pointer}
+.course:has(input:checked){border-color:var(--blue);background:#eff6ff}
+.course input{accent-color:var(--blue);margin-top:3px}
+.course b{display:block;font-size:13px}
+.course small{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.4}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.secondary{border:1px solid var(--line);background:#f8fafc;color:#334155;padding:11px 15px;border-radius:10px;font-weight:700}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.result-box{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:15px}
+.result-box span{font-size:12px;color:var(--muted)}
+.result-box strong{display:block;font-size:27px;margin-top:3px}
+.recommend{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:14px;margin-top:13px;font-size:13px;line-height:1.6}
+.eval-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.eval-item{border:1px solid var(--line);padding:12px;border-radius:11px}
+.eval-item label{display:block;font-size:13px;font-weight:650;margin-bottom:8px}
+.eval-item select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:white}
+textarea{width:100%;min-height:78px;border:1px solid var(--line);border-radius:9px;padding:10px;resize:vertical}
+.footer-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172554;color:white;padding:12px 18px;border-radius:10px;z-index:50;font-size:13px}
+@media(max-width:850px){.metrics{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.wrap{padding:0 13px 35px;margin:18px auto}.top-inner{padding:12px 14px}.brand{font-size:17px}.user-chip{font-size:11px}.heading h1{font-size:22px}.panel{padding:15px}.course-grid,.eval-grid{grid-template-columns:1fr}.metrics{gap:9px}.metric{padding:13px}.metric strong{font-size:24px}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<div class="eyebrow">ECON408 • วิธีวิจัยทางเศรษฐศาสตร์</div>
-<h1>AI กับตลาดแรงงานไทย</h1>
-<p class="lead">รายงานวิจัยและระบบสนับสนุนการตัดสินใจ (Decision Support System: DSS)</p>
-<p>สำรวจความเชื่อมโยงระหว่างการนำ AI มาใช้ ทักษะ AI ของแรงงาน ค่าจ้าง การจ้างงาน และความเหลื่อมล้ำทางรายได้</p>
-</div></header>
-<nav aria-label="เมนูหลัก">
-<a href="#overview">ภาพรวม</a><a href="#question">คำถามวิจัย</a><a href="#framework">กรอบแนวคิด</a><a href="#findings">ผลการวิเคราะห์</a><a href="#dss">ทดลอง DSS</a><a href="#conclusion">สรุปและข้อจำกัด</a><a href="#references">อ้างอิง</a>
-</nav>
-<main class="wrap">
-<section class="card" id="overview">
-<span class="tag">เริ่มต้นใช้งาน</span><h2>คู่มืออ่านเว็บไซต์นี้</h2>
-<p class="lead">เว็บไซต์นี้จัดทำเพื่อให้ผู้อ่านรายงานวิจัยสามารถทบทวนประเด็นสำคัญ ดูผลการวิเคราะห์ และทดลองปรับสมมติฐานด้วยตนเองได้</p>
-<div class="grid">
-<div class="mini"><strong>1. อ่านภาพรวม</strong>ทำความเข้าใจปัญหาและวัตถุประสงค์ของการศึกษา</div>
-<div class="mini"><strong>2. ดูผลการวิเคราะห์</strong>อ่านผลข้อมูลสังเคราะห์และเปรียบเทียบสามสถานการณ์</div>
-<div class="mini"><strong>3. ทดลอง DSS</strong>ปรับค่าตัวแปร 0–100 แล้วดูดัชนีที่คำนวณใหม่ทันที</div>
-<div class="mini"><strong>4. อ่านข้อจำกัด</strong>แยกผลจำลองออกจากผลสำรวจจริงก่อนนำไปอ้างอิง</div>
+
+<!-- หน้า 1: ลงทะเบียน -->
+<section class="login-screen" id="loginScreen">
+<div class="login-card">
+<div class="brand"><div class="brand-mark">AI</div><div>AI Ready DSS</div></div>
+<h1>ยินดีต้อนรับ</h1>
+<p class="sub">ระบบสนับสนุนการตัดสินใจเพื่อประเมินความพร้อมและวางแผนพัฒนาทักษะแรงงานในยุค AI<br>กรุณากรอกข้อมูลก่อนเริ่มทดลองใช้งาน</p>
+<form id="loginForm">
+<div class="field">
+<label for="fullName">ชื่อ-นามสกุล</label>
+<input id="fullName" required maxlength="100" placeholder="กรอกชื่อ-นามสกุล">
 </div>
-<div class="note"><b>ข้อควรทราบ:</b> ตัวเลขในเครื่องมือ DSS เป็นดัชนีจำลองจากสมมติฐานที่กำหนด ไม่ใช่ค่าจ้างจริง อัตราการว่างงานจริง หรือค่าสัมประสิทธิ์ที่ประมาณจากการสำรวจแรงงานไทย</div>
+<div class="field">
+<label for="studentId">รหัสนักศึกษา / รหัสผู้ทดลอง</label>
+<input id="studentId" required maxlength="40" placeholder="กรอกรหัสผู้ทดลอง">
+</div>
+<button class="primary wide" type="submit">ไปต่อ (เริ่มใช้งาน) →</button>
+</form>
+<p class="note">ข้อมูลนี้ใช้เพื่อระบุผู้ทดลองและเชื่อมโยงผลการประเมินเท่านั้น</p>
+</div>
 </section>
 
-<section class="card" id="question">
-<h2>1. ที่มาและคำถามวิจัย</h2>
-<p>การพัฒนาเทคโนโลยีปัญญาประดิษฐ์ (AI) ทำให้ลักษณะงานและทักษะที่ตลาดแรงงานต้องการเปลี่ยนแปลงไป งานบางประเภทอาจถูกทำให้เป็นระบบอัตโนมัติ ขณะเดียวกัน AI อาจช่วยเพิ่มผลิตภาพและสร้างงานหรือหน้าที่ใหม่ ผลกระทบจึงอาจแตกต่างกันตามลักษณะงาน ทักษะ และโอกาสเข้าถึงการฝึกอบรมของแรงงาน</p>
-<div class="good"><b>คำถามวิจัยหลัก</b><br>หาก AI สามารถทำงานแทนมนุษย์ได้เกือบทั้งหมด จะส่งผลต่อค่าจ้าง การจ้างงาน และความเหลื่อมล้ำทางรายได้ของคนไทยอย่างไร?</div>
-<h3>ประเด็นที่ศึกษา</h3>
-<ul><li>การรับรู้เกี่ยวกับโอกาสและความเสี่ยงด้านค่าจ้าง</li><li>การรับรู้เกี่ยวกับการเปลี่ยนแปลงและความมั่นคงในการจ้างงาน</li><li>การรับรู้เกี่ยวกับความเหลื่อมล้ำทางรายได้</li><li>ความสัมพันธ์ระหว่างทักษะ AI กับการรับรู้ผลกระทบทั้งสามด้าน</li></ul>
-<p class="small">กลุ่มเป้าหมายตามแผนการวิจัย: แรงงานไทยอายุ 18 ปีขึ้นไป โดยมีแผนเก็บข้อมูลแบบสอบถามออนไลน์และใช้การเลือกกลุ่มตัวอย่างแบบสะดวก (Convenience Sampling) เป้าหมายประมาณ 150–200 คน ทั้งนี้ต้องรายงานจำนวนผู้ตอบจริงเมื่อเก็บข้อมูลแล้ว</p>
+<!-- หน้า 2: Dashboard รวมทุกฟังก์ชัน -->
+<header class="topbar">
+<div class="top-inner">
+<div class="brand"><div class="brand-mark">AI</div><span>AI Ready DSS</span></div>
+<div class="user-chip" id="userChip">ผู้ทดลอง: ยังไม่ได้ลงทะเบียน</div>
+</div>
+</header>
+
+<main class="wrap" id="dashboard">
+<div class="heading">
+<div>
+<h1>แดชบอร์ดประเมินความพร้อมแรงงานยุค AI</h1>
+<p>ประเมินทักษะ ทดลองเลือกแผนอบรม และดูผลเปรียบเทียบในหน้าเดียว</p>
+</div>
+<span class="pill">DECISION SUPPORT SYSTEM</span>
+</div>
+
+<section class="metrics">
+<div class="metric"><div class="label">คะแนนความพร้อมปัจจุบัน</div><strong id="currentMetric">3.0</strong><small>จากคะแนนเต็ม 5</small></div>
+<div class="metric"><div class="label">คะแนนจำลองหลังอบรม</div><strong id="afterMetric">3.0</strong><small>ค่าจำลองจากการเลือกหลักสูตร</small></div>
+<div class="metric"><div class="label">ทักษะที่ควรพัฒนา</div><strong id="weakMetric">0</strong><small>ด้านที่ได้คะแนนต่ำกว่า 3</small></div>
+<div class="metric"><div class="label">หลักสูตรที่เลือก</div><strong id="courseMetric">0</strong><small>หลักสูตร</small></div>
 </section>
 
-<section class="card" id="framework">
-<h2>2. กรอบแนวคิดและกลไกทางเศรษฐศาสตร์</h2>
-<div class="grid">
-<div class="mini"><strong>การทดแทนงาน</strong>AI อาจเข้ามาทำงานบางขั้นตอนแทนแรงงาน ทำให้ความต้องการแรงงานในงานบางประเภทลดลง</div>
-<div class="mini"><strong>การเสริมประสิทธิภาพ</strong>AI อาจช่วยให้แรงงานทำงานได้เร็วหรือมีผลิตภาพสูงขึ้น โดยเฉพาะผู้ที่มีทักษะเหมาะสม</div>
-<div class="mini"><strong>ความแตกต่างด้านทักษะ</strong>แรงงานที่เข้าถึงการเรียนรู้และใช้ AI ได้อาจปรับตัวได้ดีกว่าแรงงานที่ขาดโอกาส</div>
-</div>
-<h3>ความสัมพันธ์ที่ต้องการศึกษา</h3>
-<p>การนำ AI มาใช้และลักษณะงานที่สัมผัสกับ AI อาจเกี่ยวข้องกับโอกาสด้านค่าจ้าง ความเสี่ยงในการเปลี่ยนผ่านของการจ้างงาน และแรงกดดันด้านความเหลื่อมล้ำ ขณะที่ทักษะ AI และการฝึกอบรมอาจช่วยให้แรงงานปรับตัวต่อการเปลี่ยนแปลงได้</p>
-<table><thead><tr><th>ตัวแปร</th><th>ความหมายในเครื่องมือ</th></tr></thead><tbody>
-<tr><td>การนำ AI มาใช้ (A)</td><td>ระดับการนำ AI มาใช้ในสถานการณ์จำลอง</td></tr>
-<tr><td>การสัมผัสงานกับ AI (E)</td><td>ระดับที่ลักษณะงานมีโอกาสถูก AI เปลี่ยนแปลง</td></tr>
-<tr><td>ทักษะ AI ของแรงงาน (K)</td><td>ระดับทักษะ AI ตั้งต้นของแรงงาน</td></tr>
-<tr><td>ความครอบคลุมการฝึกอบรม (T)</td><td>ระดับการเข้าถึงการฝึกอบรม AI</td></tr>
-</tbody></table>
-<p class="small">ค่าตัวแปรทุกตัวใน DSS เป็นคะแนนสมมติฐานตั้งแต่ 0–100 ไม่ใช่สถิติทางการของแรงงานไทย</p>
+<div class="layout">
+<section class="panel">
+<div class="section-title"><h2>1. ประเมินความพร้อม</h2><span class="pill">คะแนน 1–5</span></div>
+<p class="desc">ให้คะแนนความสามารถของตนเองในแต่ละด้าน โดย 1 = น้อยมาก และ 5 = มากที่สุด</p>
+<div id="skills"></div>
+<div class="actions"><button class="secondary" id="resetSkills">คืนค่าเริ่มต้น</button></div>
 </section>
 
-<section class="card" id="findings">
-<h2>3. ผลการวิเคราะห์ข้อมูลสังเคราะห์</h2>
-<div class="note"><b>อ่านก่อน:</b> ผลส่วนนี้เป็นการทดสอบกระบวนการวิเคราะห์ด้วยข้อมูลสังเคราะห์ (Synthetic Data) ไม่ใช่ข้อมูลจากแบบสอบถามจริง และไม่ควรนำไปอ้างว่าเป็นความคิดเห็นของแรงงานไทยทั้งหมด</div>
-<p>ตัวอย่างผลการประมาณค่าในสามสถานการณ์แสดงความสัมพันธ์ระหว่างทักษะ AI กับการรับรู้ผลกระทบ โดยค่าสัมประสิทธิ์เป็นผลจากชุดข้อมูลสังเคราะห์ที่ใช้ทดสอบกระบวนการเท่านั้น</p>
-<table><thead><tr><th>สถานการณ์</th><th>การรับรู้ด้านค่าจ้าง</th><th>การรับรู้ด้านการจ้างงาน</th><th>การรับรู้ด้านความเหลื่อมล้ำ</th></tr></thead><tbody>
-<tr><td>สถานการณ์เอื้ออำนวย (Ideal)</td><td>+0.301</td><td>−0.253</td><td>−0.200</td></tr>
-<tr><td>สถานการณ์เป็นไปได้ (Realistic)</td><td>+0.283</td><td>−0.183</td><td>−0.211</td></tr>
-<tr><td>สถานการณ์ไม่เอื้ออำนวย (Adverse)</td><td>+0.039</td><td>−0.094</td><td>−0.019</td></tr>
-</tbody></table>
-<p>การอ่านค่าเบื้องต้น: ค่าสัมประสิทธิ์ด้านค่าจ้างที่เป็นบวกในข้อมูลสังเคราะห์สื่อถึงความสัมพันธ์เชิงบวกระหว่างทักษะ AI กับคะแนนการรับรู้ด้านค่าจ้างภายใต้แบบจำลองนั้น ส่วนค่าสัมประสิทธิ์ติดลบในด้านอื่นสื่อถึงความสัมพันธ์เชิงลบตามทิศทางการกำหนดคะแนนของแบบจำลอง ไม่ได้ยืนยันเหตุและผลในโลกจริง</p>
-<div class="note">ผลในสถานการณ์ไม่เอื้ออำนวยมีขนาดค่าสัมประสิทธิ์ใกล้ศูนย์ และผลดังกล่าวไม่ควรถูกตีความว่าเป็นหลักฐานยืนยันผลกระทบที่มีนัยสำคัญทางสถิติ</div>
+<section class="panel">
+<div class="section-title"><h2>2. จำลองการอบรม</h2><span class="pill">เลือกได้หลายหลักสูตร</span></div>
+<p class="desc">เลือกหลักสูตรที่สนใจ ระบบจะแสดงคะแนนหลังอบรมในรูปแบบสถานการณ์จำลอง</p>
+<div class="course-grid" id="courses">
+<label class="course"><input type="checkbox" value="0"><span><b>AI Literacy</b><small>เข้าใจหลักการ ความสามารถ และข้อจำกัดของ AI</small></span></label>
+<label class="course"><input type="checkbox" value="1"><span><b>AI Tools & Prompt Skills</b><small>ฝึกใช้เครื่องมือและเขียนคำสั่งให้เหมาะกับงาน</small></span></label>
+<label class="course"><input type="checkbox" value="2"><span><b>Critical Thinking</b><small>ตรวจสอบข้อมูลและประเมินคำตอบจาก AI</small></span></label>
+<label class="course"><input type="checkbox" value="3"><span><b>Reskilling & Adaptability</b><small>ปรับทักษะและรูปแบบการทำงานให้ทันการเปลี่ยนแปลง</small></span></label>
+</div>
+<div class="actions">
+<button class="primary" id="simulateBtn">จำลองผลการอบรม</button>
+<button class="secondary" id="clearCourses">ล้างการเลือก</button>
+</div>
+<p class="footer-note">คะแนนหลังอบรมเป็นค่าจำลอง ไม่ใช่ผลจากการอบรมจริง</p>
+</section>
+</div>
+
+<section class="panel" style="margin-bottom:16px">
+<div class="section-title"><h2>3. สรุปผลและเปรียบเทียบ</h2><span class="pill">ผลจากแบบจำลอง</span></div>
+<p class="desc">เปรียบเทียบคะแนนทักษะก่อนและหลังเลือกหลักสูตร</p>
+<div class="result-grid">
+<div class="result-box"><span>คะแนนเฉลี่ยก่อนอบรม</span><strong id="beforeScore">3.00 / 5</strong></div>
+<div class="result-box"><span>คะแนนเฉลี่ยหลังอบรม (จำลอง)</span><strong id="afterScore">3.00 / 5</strong></div>
+</div>
+<div style="height:310px;margin-top:18px"><canvas id="skillChart"></canvas></div>
+<div class="recommend" id="recommendation">คำแนะนำ: กรุณาประเมินทักษะของตนเอง และเลือกหลักสูตรที่สนใจเพื่อดูคำแนะนำ</div>
+<div class="actions"><button class="secondary" id="printBtn">พิมพ์ / บันทึก PDF</button></div>
 </section>
 
-<section class="card" id="dss">
-<span class="tag">เครื่องมือทดลองด้วยตนเอง</span><h2>4. ระบบสนับสนุนการตัดสินใจ: ทดลองสถานการณ์ AI กับตลาดแรงงาน</h2>
-<p>ปรับค่าตัวแปรด้านล่างเพื่อดูว่าดัชนีทั้งสามด้านเปลี่ยนแปลงอย่างไร ระบบจะคำนวณผลใหม่ทันทีเมื่อเลื่อนแถบ</p>
- <div class="note">
-
-  <b>วัตถุประสงค์ของการทดลอง DSS</b>
-
-  <p>การทดลองนี้จัดทำขึ้นเพื่อศึกษาว่า หากประเทศไทยมีการนำ AI มาใช้ในการทำงานมากขึ้น จะส่งผลต่อโอกาสด้านค่าจ้าง ความเสี่ยงในการเปลี่ยนผ่านงาน และความเหลื่อมล้ำทางรายได้อย่างไร</p>
-
-  <p><b>สิ่งที่ผู้ทดลองต้องทำ:</b> ปรับค่าตัวแปรทั้ง 4 ด้าน เพื่อเปรียบเทียบว่าสถานการณ์ที่แตกต่างกันทำให้ผลลัพธ์เปลี่ยนแปลงอย่างไร</p>
-
-  <ul>
-
-    <li><b>A การนำ AI มาใช้:</b> ระดับการใช้ AI ในสถานการณ์ที่ทดลอง</li>
-
-    <li><b>E การสัมผัสงานกับ AI:</b> ระดับที่ลักษณะงานมีโอกาสถูก AI เปลี่ยนแปลง</li>
-
-    <li><b>K ทักษะ AI:</b> ระดับทักษะ AI ของแรงงาน</li>
-
-    <li><b>T การฝึกอบรม:</b> โอกาสที่แรงงานเข้าถึงการฝึกอบรม AI</li>
-
-  </ul>
-
-  <p><b>เป้าหมาย:</b> ทดลองหลายสถานการณ์และสังเกตว่าการเพิ่มทักษะหรือการฝึกอบรมช่วยเปลี่ยนแปลงผลลัพธ์ได้อย่างไร</p>
-
-</div>
-<div class="controls">
-<div class="control"><label for="a">การนำ AI มาใช้ <output id="av">53.7</output></label><input id="a" type="range" min="0" max="100" step="0.1" value="53.7"><div class="small">A: ระดับการนำ AI มาใช้ในสถานการณ์</div></div>
-<div class="control"><label for="e">การสัมผัสงานกับ AI <output id="ev">50</output></label><input id="e" type="range" min="0" max="100" value="50"><div class="small">E: ระดับที่งานมีโอกาสเปลี่ยนแปลงจาก AI</div></div>
-<div class="control"><label for="k">ทักษะ AI ของแรงงาน <output id="kv">50</output></label><input id="k" type="range" min="0" max="100" value="50"><div class="small">K: ระดับทักษะ AI ตั้งต้น</div></div>
-<div class="control"><label for="t">ความครอบคลุมการฝึกอบรม <output id="tv">20</output></label><input id="t" type="range" min="0" max="100" value="20"><div class="small">T: โอกาสเข้าถึงการฝึกอบรม AI</div></div>
-</div>
-<div class="control"><label for="scenario">เลือกชุดสถานการณ์การนำ AI มาใช้</label><select id="scenario"><option value="custom">กำหนดเองด้วยแถบเลื่อน</option><option value="low">ระดับอ้างอิงปี 2024: 17.8%</option><option value="mid" selected>ระดับอ้างอิงปี 2026: 53.7%</option><option value="high">สถานการณ์สมมติ: 80%</option></select><p class="small">17.8% และ 53.7% เป็นสัดส่วนองค์กรที่รายงานการนำ AI มาใช้จากการสำรวจองค์กร ไม่ใช่สัดส่วนแรงงานที่ถูก AI แทนที่ ส่วน 80% เป็นสมมติฐานเพื่อทดลอง</p></div>
-<div class="results" aria-live="polite">
-<div class="metric"><span>ดัชนีโอกาสด้านค่าจ้าง (W)</span><strong id="w">—</strong><span id="wdesc">คะแนน 0–100</span></div>
-<div class="metric"><span>ดัชนีความเสี่ยงการเปลี่ยนผ่านงาน (J)</span><strong id="j">—</strong><span id="jdesc">คะแนน 0–100</span></div>
-<div class="metric"><span>ดัชนีแรงกดดันด้านความเหลื่อมล้ำ (I)</span><strong id="i">—</strong><span id="idesc">คะแนน 0–100</span></div>
-</div>
- <div class="note">
-
-  <b>วิธีอ่านผลการทดลอง</b>
-
-  <ul>
-
-    <li><b>W – ดัชนีโอกาสด้านค่าจ้าง:</b> คะแนนสูงหมายถึงโอกาสด้านค่าจ้างมีแนวโน้มดีขึ้นภายใต้สมมติฐานของแบบจำลอง ไม่ใช่จำนวนเงินจริง</li>
-
-    <li><b>J – ดัชนีความเสี่ยงการเปลี่ยนผ่านงาน:</b> คะแนนสูงหมายถึงความเสี่ยงที่งานจะเปลี่ยนแปลงจาก AI สูงขึ้น ไม่ใช่อัตราการว่างงาน</li>
-
-    <li><b>I – ดัชนีแรงกดดันด้านความเหลื่อมล้ำ:</b> คะแนนสูงหมายถึงแรงกดดันด้านความเหลื่อมล้ำมีแนวโน้มสูงขึ้น ไม่ใช่ค่า Gini</li>
-
-  </ul>
-
-  <p>คะแนนทั้งสามมีช่วง 0–100 เป็นดัชนีสำหรับเปรียบเทียบสถานการณ์ ไม่ใช่ค่าที่วัดได้จริงจากแรงงานไทย</p>
-
-</div>
-<h3>แสดงผลเป็นแถบคะแนน</h3>
-<div class="barrow"><span>โอกาสด้านค่าจ้าง</span><div class="track"><div class="fill" id="wb"></div></div><b id="wlabel">—</b></div>
-<div class="barrow"><span>ความเสี่ยงงาน</span><div class="track"><div class="fill" id="jb"></div></div><b id="jlabel">—</b></div>
-<div class="barrow"><span>แรงกดดันเหลื่อมล้ำ</span><div class="track"><div class="fill" id="ib"></div></div><b id="ilabel">—</b></div>
-<button class="secondary" id="reset" type="button">คืนค่าเริ่มต้น</button>
-<div class="note"><b>วิธีตีความ:</b> คะแนน W สูงหมายถึงดัชนีโอกาสด้านค่าจ้างสูงขึ้นภายใต้สมมติฐาน ไม่ใช่ค่าจ้างเป็นเงินบาท; คะแนน J สูงหมายถึงความเสี่ยงในการเปลี่ยนผ่านของงานสูงขึ้น ไม่ใช่อัตราการว่างงาน; คะแนน I สูงหมายถึงแรงกดดันด้านความเหลื่อมล้ำสูงขึ้น ไม่ใช่ค่าสัมประสิทธิ์จีนี (Gini coefficient)</div>
-<h3>สมการที่ใช้ใน DSS</h3>
-<p>ทักษะที่ปรับตามการฝึกอบรม: <b>K* = K + (100 − K) × T / 100</b></p>
-<p>W = 50 + 0.4(A/100)(K* − 50) − 0.15(A/100)(E − 50)</p>
-<p>J = 50 + 0.6AE/100 − 0.35AK*/100</p>
-<p>I = 50 + 0.5A(100 − K*)/100 − 0.25T</p>
-<p class="small">ผลลัพธ์ถูกจำกัดให้อยู่ในช่วง 0–100 ค่าฐาน 50 และน้ำหนักในสมการเป็นสมมติฐานเพื่อการสาธิต ไม่ใช่ค่าที่ประมาณจากแบบสอบถามหรือค่าสัมประสิทธิ์ OLS ในส่วนผลการวิเคราะห์</p>
- <div class="card" id="submission">
-
-  <h3>ส่งผลการทดลอง DSS</h3>
-
-  <p>กรุณากรอกชื่อและข้อมูลเพื่อบันทึกผลการทดลองลง Google Sheets</p>
-
-  <div class="control">
-
-    <label for="studentName">ชื่อผู้ทดลอง</label>
-
-    <input id="studentName" type="text" placeholder="กรอกชื่อ-นามสกุล">
-
-  </div>
-
-  <div class="control">
-
-    <label for="studentId">รหัสนักศึกษา (ถ้ามี)</label>
-
-    <input id="studentId" type="text" placeholder="กรอกรหัสนักศึกษา">
-
-  </div>
-
-  <div class="control">
-
-    <label for="reflection">ความคิดเห็นหลังทดลอง</label>
-
-    <textarea id="reflection" rows="3" placeholder="ผลที่ได้จากการทดลองเป็นอย่างไร"></textarea>
-
-  </div>
-
-  <label>
-
-    <input id="consent" type="checkbox">
-
-    ยินยอมให้บันทึกผลการทดลองเพื่อใช้ในการเรียนและประเมินผล
-
+<section class="panel">
+<div class="section-title"><h2>4. ประเมินการใช้งานระบบ</h2><span class="pill">สำหรับผู้ทดลอง</span></div>
+<p class="desc">หลังทดลองใช้งาน กรุณาประเมินความพึงพอใจต่อเว็บไซต์โดยรวม (0–10 คะแนน)</p>
+<div class="eval-item">
+  <label for="overallRating">
+    โดยรวมแล้ว คุณพึงพอใจต่อระบบ AI Ready DSS มากน้อยเพียงใด?
   </label>
-
-  <button type="button" id="submitDSS">ส่งผลการทดลอง</button>
-
-  <p id="submitStatus" aria-live="polite"></p>
-
+  <select id="overallRating" required>
+    <option value="">เลือกคะแนน</option>
+    <option value="0">0 - ไม่พึงพอใจเลย</option>
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+    <option value="6">6</option>
+    <option value="7">7</option>
+    <option value="8">8</option>
+    <option value="9">9</option>
+    <option value="10">10 - พึงพอใจมากที่สุด</option>
+  </select>
 </div>
-</section>
 
-<section class="card" id="conclusion">
-<h2>5. สรุปผล ข้อเสนอแนะ และข้อจำกัด</h2>
-<h3>ข้อสรุปเชิงแนวคิด</h3>
-<ul><li>AI อาจสร้างทั้งโอกาสเพิ่มผลิตภาพและความเสี่ยงจากการเปลี่ยนแปลงของงาน</li><li>ทักษะ AI และโอกาสเข้าถึงการฝึกอบรมอาจมีบทบาทต่อความสามารถในการปรับตัว</li><li>หากแรงงานเข้าถึงเทคโนโลยีและการพัฒนาทักษะไม่เท่าเทียมกัน ความเหลื่อมล้ำอาจเพิ่มแรงกดดัน</li></ul>
-<h3>ข้อเสนอแนะเชิงนโยบาย</h3>
-<ul><li>ส่งเสริมการพัฒนาทักษะใหม่และยกระดับทักษะเดิม (Reskilling และ Upskilling)</li><li>เพิ่มโอกาสเข้าถึงการฝึกอบรม AI ให้แรงงานหลายกลุ่ม</li><li>สนับสนุนแรงงานที่ได้รับผลกระทบจากการเปลี่ยนผ่านของงาน</li><li>ส่งเสริมการนำ AI มาใช้ควบคู่กับการพัฒนาศักยภาพแรงงาน</li></ul>
-<h3>ข้อจำกัดของการศึกษาและเครื่องมือ</h3>
-<ul><li>ผล OLS ที่แสดงในหน้านี้มาจากข้อมูลสังเคราะห์เพื่อทดสอบกระบวนการ ไม่ใช่ข้อมูลสำรวจจริง</li><li>แผนการเก็บแบบสอบถามยังต้องดำเนินการและรายงานผลจากผู้ตอบจริงก่อนสรุปแทนประชากรแรงงานไทย</li><li>การเลือกกลุ่มตัวอย่างแบบสะดวกอาจมีข้อจำกัดด้านการเป็นตัวแทนประชากร</li><li>DSS ใช้สมการและน้ำหนักเชิงสมมติฐาน จึงเหมาะสำหรับเรียนรู้และเปรียบเทียบสถานการณ์ ไม่ใช่เครื่องมือพยากรณ์ค่าจ้างหรือการว่างงานจริง</li><li>ผลจากแบบจำลองสถานการณ์ไม่สามารถยืนยันความสัมพันธ์เชิงเหตุและผลได้</li></ul>
+<div class="field"><label for="comment">ข้อเสนอแนะเพิ่มเติม (ถ้ามี)</label><textarea id="comment" placeholder="เขียนข้อเสนอแนะเพื่อปรับปรุงเว็บไซต์..."></textarea></div>
+<button class="primary" id="submitEval">ส่งผลประเมินระบบ</button>
+<p class="footer-note">ผลประเมินจะถูกส่งไปยัง Google Sheets เมื่อเชื่อมต่อ Apps Script แล้ว</p>
 </section>
-
-<section class="card" id="references">
-<h2>6. เอกสารอ้างอิงและที่มาของข้อมูล</h2>
-<ul>
-<li>สำนักงานสถิติแห่งชาติ. (2569). สถิติภาวะการทำงานของประชากร ไตรมาสที่ 2 พ.ศ. 2569. ใช้เป็นข้อมูลบริบทตลาดแรงงาน ไม่ได้นำมาเป็นค่าตัวแปรทักษะ AI ใน DSS</li>
-<li>เนคเทค (NECTEC). (2569). ผลสำรวจความพร้อมด้านปัญญาประดิษฐ์ขององค์กรในประเทศไทย พ.ศ. 2569. สัดส่วนการนำ AI มาใช้ขององค์กรเป็นข้อมูลระดับองค์กร ไม่ใช่สัดส่วนแรงงานที่ถูกแทนที่</li>
-<li>รายงานวิจัยรายวิชา ECON408 ของผู้จัดทำ: หัวข้อผลกระทบของ AI ต่อค่าจ้าง การจ้างงาน และความเหลื่อมล้ำทางรายได้ของคนไทย (โปรดเติมรายละเอียดบรรณานุกรมฉบับสมบูรณ์ตามเอกสารรายงานที่ส่งอาจารย์)</li>
-</ul>
-<p class="small">ควรตรวจสอบชื่อรายงาน ปีเผยแพร่ และ URL ของเอกสารต้นทางให้ตรงกับบรรณานุกรมฉบับที่ใช้ในรายงานวิจัยก่อนส่งงาน</p>
-</section>
+<p class="footer-note">ข้อจำกัด: คะแนนความพร้อมเป็นการประเมินตนเอง และผลหลังอบรมเป็นสถานการณ์จำลอง ไม่สามารถยืนยันความมั่นคงในการทำงานหรือค่าจ้างในอนาคตได้</p>
 </main>
-<footer>จัดทำเพื่อประกอบการเรียนรายวิชา ECON408 • เครื่องมือเพื่อการศึกษา ไม่ใช่คำแนะนำด้านการลงทุนหรือการจ้างงาน</footer>
-<script>
-const ids=['a','e','k','t'];
-const defaults={a:53.7,e:50,k:50,t:20};
-const $=id=>document.getElementById(id);
-function clip(x){return Math.max(0,Math.min(100,x))}
-function calc(){
- const A=+$('a').value,E=+$('e').value,K=+$('k').value,T=+$('t').value;
- ids.forEach(id=>$(id+'v').textContent=(+$(id).value).toFixed(id==='a'?1:0));
- const Ks=K+(100-K)*T/100;
- const W=clip(50+0.4*(A/100)*(Ks-50)-0.15*(A/100)*(E-50));
- const J=clip(50+0.6*A*E/100-0.35*A*Ks/100);
- const I=clip(50+0.5*A*(100-Ks)/100-0.25*T);
- [['w',W],['j',J],['i',I]].forEach(([id,v])=>{$(id).textContent=v.toFixed(2);$(id+'b').style.width=v+'%';$(id+'label').textContent=v.toFixed(1)});
- $('wdesc').textContent='ทักษะปรับแล้ว K* = '+Ks.toFixed(1);
- $('jdesc').textContent='คะแนนความเสี่ยง ไม่ใช่อัตราว่างงาน';
- $('idesc').textContent='คะแนนแรงกดดัน ไม่ใช่ค่า Gini';
-}
-ids.forEach(id=>$(id).addEventListener('input',()=>{$('scenario').value='custom';calc()}));
-$('scenario').addEventListener('change',e=>{
- const v=e.target.value;
- if(v==='low')$('a').value=17.8;
- if(v==='mid')$('a').value=53.7;
- if(v==='high')$('a').value=80;
- calc();
-});
-$('reset').addEventListener('click',()=>{Object.entries(defaults).forEach(([k,v])=>$(k).value=v);$('scenario').value='mid';calc()});
-calc();
- 
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz9A_adGvenY1i4sYs5sn8USIslzC4YLypzrR-T7VKphdIOrEmWUKAztVolmTMKaXVL/exec";
 
-$('submitDSS').addEventListener('click', async () => {
-  const status = $('submitStatus');
-  const name = $('studentName').value.trim();
-  const studentId = $('studentId').value.trim();
-  const reflection = $('reflection').value.trim();
-  const consent = $('consent').checked;
-
-  if (!name) {
-    status.textContent = 'กรุณากรอกชื่อผู้ทดลอง';
-    return;
-  }
-
-  if (!consent) {
-    status.textContent = 'กรุณายินยอมก่อนส่งข้อมูล';
-    return;
-  }
-
-  calc();
-
-  const A = Number($('a').value);
-  const E = Number($('e').value);
-  const K = Number($('k').value);
-  const T = Number($('t').value);
-  const Ks = K + (100 - K) * T / 100;
-
-  const payload = {
-    name: name,
-    studentId: studentId,
-    reflection: reflection,
-    consent: consent,
-    inputs: {
-      aiAdoption: A,
-      taskExposure: E,
-      aiSkills: K,
-      trainingCoverage: T
-    },
-    outputs: {
-      effectiveSkills: Ks,
-      wageOpportunityIndex: Number($('w').textContent),
-      employmentTransitionRiskIndex: Number($('j').textContent),
-      inequalityPressureIndex: Number($('i').textContent)
-    }
-  };
-
-  status.textContent = 'กำลังส่งข้อมูล...';
-
-  try {
-    await fetch(GOOGLE_SCRIPT_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: {
-        'Content-Type': 'text/plain;charset=utf-8'
-      },
-      body: JSON.stringify(payload)
-    });
-
-    status.textContent =
-      'ส่งคำขอแล้ว กรุณาตรวจสอบ Google Sheets เพื่อยืนยันการบันทึก';
-  } catch (error) {
-    status.textContent = 'ส่งข้อมูลไม่สำเร็จ กรุณาลองอีกครั้ง';
-  }
-});
-</script>
- <section id="peer-evaluation" style="max-width:800px;margin:40px auto;padding:24px;border:1px solid #ddd;border-radius:12px;">
-  <h2>แบบประเมินเว็บไซต์ AI Labor Market DSS</h2>
-  <p>ขอความร่วมมือเพื่อน ๆ ประเมินเว็บไซต์ โดยให้คะแนน 1–10 (1 = น้อยที่สุด, 10 = มากที่สุด)</p>
-
-  <form id="peerForm">
-    <div id="ratingQuestions"></div>
-
-    <label for="peerComment"><strong>ความคิดเห็นเพิ่มเติม</strong></label>
-    <textarea id="peerComment" maxlength="1000"
-      placeholder="แสดงความคิดเห็นเพิ่มเติมได้ที่นี่"
-      style="width:100%;min-height:90px;margin:10px 0;padding:10px;box-sizing:border-box;"></textarea>
-
-    <label style="display:block;margin:15px 0;">
-      <input type="checkbox" id="peerConsent" required>
-      ฉันยินยอมให้บันทึกคะแนนเพื่อใช้ในการประเมินงานวิจัย
-    </label>
-
-    <button type="submit" id="peerSubmit"
-      style="padding:12px 22px;border:0;border-radius:8px;background:#2563eb;color:white;">
-      ส่งแบบประเมิน
-    </button>
-
-    <p id="peerStatus" role="status"></p>
-  </form>
-</section>
+<div class="toast hidden" id="toast"></div>
 
 <script>
-const peerQuestions = [
-  ["usability", "1. เว็บไซต์ใช้งานง่ายและสะดวกหรือไม่"],
-  ["explanation", "2. คำอธิบายและวิธีอ่านผลเข้าใจง่ายหรือไม่"],
-  ["charts", "3. การคำนวณและกราฟแสดงผลชัดเจนหรือไม่"],
-  ["learningValue", "4. เว็บไซต์ช่วยให้เข้าใจผลกระทบของ AI หรือไม่"],
-  ["satisfaction", "5. ความพึงพอใจโดยรวมต่อเว็บไซต์"]
+// URL Google Apps Script ของคุณ
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxVU8v105ewCBJWqEYLeKtZkTzPKJ6ACMUqB4xVv8iIkeSDfJD5qtLkIyrq9X9nR01Z/exec";
+
+const skillNames=[
+"ความรู้พื้นฐานเกี่ยวกับ AI",
+"การใช้เครื่องมือ AI",
+"การตรวจสอบความถูกต้องของผลลัพธ์",
+"การประยุกต์ใช้ AI ในการทำงาน",
+"การเรียนรู้และปรับตัว"
 ];
 
-document.getElementById("ratingQuestions").innerHTML =
-  peerQuestions.map(([key, question]) => `
-    <div style="margin:20px 0;">
-      <label for="${key}"><strong>${question}</strong></label>
-      <select id="${key}" required style="display:block;width:100%;padding:10px;margin-top:8px;">
-        <option value="">เลือกคะแนน 1–10</option>
-        ${Array.from({length:10}, (_,i) =>
-          `<option value="${i+1}">${i+1} คะแนน</option>`
-        ).join("")}
-      </select>
-    </div>
-  `).join("");
-</script>
- <script>
-const PEER_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz9A_adGvenY1i4sYs5sn8USIslzC4YLypzrR-T7VKphdIOrEmWUKAztVolmTMKaXVL/exec";
+const defaults=[3,3,3,3,3];
+let scores=[...defaults],after=[...defaults];
+let participant="",studentId="",chart;
 
-document.getElementById("peerForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
+const skillsEl=document.getElementById("skills");
 
-  const status = document.getElementById("peerStatus");
-  const button = document.getElementById("peerSubmit");
+skillNames.forEach((name,i)=>{
+const div=document.createElement("div");
+div.className="skill";
+div.innerHTML=`
+<div class="skill-head">
+<span>${name}</span>
+<span class="range-value" id="v${i}">${scores[i]}</span>
+</div>
+<input type="range" min="1" max="5" step="1" value="${scores[i]}" id="s${i}">
+`;
+skillsEl.appendChild(div);
 
-  const consent = document.getElementById("peerConsent").checked;
+div.querySelector("input").addEventListener("input",e=>{
+scores[i]=Number(e.target.value);
+after=[...scores];
+document.getElementById("v"+i).textContent=scores[i];
+updateDashboard();
+});
+});
 
-  if (!consent) {
-    status.textContent = "กรุณายืนยันความยินยอมก่อนส่ง";
+function average(a){
+return a.reduce((x,y)=>x+y,0)/a.length;
+}
+
+function updateDashboard(){
+const avg=average(scores);
+const aft=average(after);
+const weak=scores.filter(x=>x<3).length;
+
+document.getElementById("currentMetric").textContent=avg.toFixed(2);
+document.getElementById("afterMetric").textContent=aft.toFixed(2);
+document.getElementById("weakMetric").textContent=weak;
+document.getElementById("courseMetric").textContent=document.querySelectorAll("#courses input:checked").length;
+document.getElementById("beforeScore").textContent=avg.toFixed(2)+" / 5";
+document.getElementById("afterScore").textContent=aft.toFixed(2)+" / 5";
+
+if(chart){
+chart.data.datasets[0].data=scores;
+chart.data.datasets[1].data=after;
+chart.update();
+}
+}
+
+function showToast(msg){
+const t=document.getElementById("toast");
+t.textContent=msg;
+t.classList.remove("hidden");
+setTimeout(()=>t.classList.add("hidden"),3200);
+}
+
+// ลงทะเบียน
+document.getElementById("loginForm").addEventListener("submit",e=>{
+e.preventDefault();
+participant=document.getElementById("fullName").value.trim();
+studentId=document.getElementById("studentId").value.trim();
+
+if(!participant||!studentId)return;
+
+document.getElementById("userChip").textContent=`ผู้ทดลอง: ${participant} (${studentId})`;
+document.getElementById("loginScreen").classList.add("hidden");
+window.scrollTo(0,0);
+});
+
+// คืนค่าคะแนน
+document.getElementById("resetSkills").addEventListener("click",()=>{
+scores=[...defaults];
+after=[...defaults];
+scores.forEach((v,i)=>{
+document.getElementById("s"+i).value=v;
+document.getElementById("v"+i).textContent=v;
+});
+updateDashboard();
+});
+
+// ล้างหลักสูตร
+document.getElementById("clearCourses").addEventListener("click",()=>{
+document.querySelectorAll("#courses input").forEach(x=>x.checked=false);
+after=[...scores];
+updateDashboard();
+});
+
+document.getElementById("courses").addEventListener("change",updateDashboard);
+
+// จำลองผลอบรม
+document.getElementById("simulateBtn").addEventListener("click",()=>{
+const selected=[...document.querySelectorAll("#courses input:checked")].map(x=>Number(x.value));
+
+if(!selected.length){
+showToast("กรุณาเลือกหลักสูตรอย่างน้อย 1 หลักสูตร");
+return;
+}
+
+// ค่าการเพิ่มคะแนนเป็นสมมติฐานของแบบจำลอง
+const gains=[
+[.35,.10,.10,.10,.15],
+[.05,.40,.15,.25,.10],
+[.10,.10,.40,.10,.10],
+[.10,.10,.10,.20,.40]
+];
+
+after=scores.map((v,i)=>
+Math.min(5,Number((v+selected.reduce((sum,c)=>sum+gains[c][i],0)).toFixed(2)))
+);
+
+updateDashboard();
+
+const weak=skillNames.filter((n,i)=>scores[i]<3);
+
+document.getElementById("recommendation").textContent=weak.length
+?"คำแนะนำ: ควรให้ความสำคัญกับ "+weak.join("、")+" โดยเลือกหลักสูตรที่เกี่ยวข้อง และฝึกใช้งานจริงเพิ่มเติม คะแนนหลังอบรมเป็นเพียงการจำลอง"
+:"คำแนะนำ: คะแนนประเมินตนเองอยู่ในระดับปานกลางขึ้นไปทุกด้าน ควรฝึกใช้งาน AI อย่างต่อเนื่องและตรวจสอบความถูกต้องของผลลัพธ์เสมอ";
+
+showToast("คำนวณสถานการณ์จำลองเรียบร้อย");
+});
+
+document.getElementById("printBtn").addEventListener("click",()=>window.print());
+
+// กราฟ
+const ctx=document.getElementById("skillChart");
+
+chart=new Chart(ctx,{
+type:"bar",
+data:{
+labels:skillNames,
+datasets:[
+{label:"ก่อนอบรม",data:scores,backgroundColor:"#94a3b8",borderRadius:5},
+{label:"หลังอบรม (จำลอง)",data:after,backgroundColor:"#2563eb",borderRadius:5}
+]
+},
+options:{
+responsive:true,
+maintainAspectRatio:false,
+scales:{
+y:{min:0,max:5,ticks:{stepSize:1}},
+x:{ticks:{font:{size:11}}}
+},
+plugins:{legend:{position:"bottom"}}
+}
+});
+
+updateDashboard();
+
+
+document.getElementById("submitEval").addEventListener("click", async () => {
+  if (!participant || !studentId) {
+    showToast("กรุณาลงทะเบียนก่อนส่งผลประเมิน");
+    return;
+  }
+
+  const rating = document.getElementById("overallRating").value;
+
+  if (rating === "") {
+    showToast("กรุณาเลือกคะแนนประเมิน");
     return;
   }
 
   const payload = {
-    recordType: "peer_evaluation",
-    consent: true,
-    usability: document.getElementById("usability").value,
-    explanation: document.getElementById("explanation").value,
-    charts: document.getElementById("charts").value,
-    learningValue: document.getElementById("learningValue").value,
-    satisfaction: document.getElementById("satisfaction").value,
-    comment: document.getElementById("peerComment").value
+    type: "evaluation",
+    participant,
+    studentId,
+    ratings: [Number(rating), "", "", "", ""],
+    average: Number(rating),
+    comment: document.getElementById("comment").value,
+    readiness: Number(average(scores).toFixed(2)),
+    simulatedAfter: Number(average(after).toFixed(2))
   };
 
-  button.disabled = true;
-  status.textContent = "กำลังส่งแบบประเมิน...";
-
   try {
-    await fetch(PEER_SCRIPT_URL, {
+    await fetch(SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
       headers: {
@@ -399,16 +384,13 @@ document.getElementById("peerForm").addEventListener("submit", async function(e)
       body: JSON.stringify(payload)
     });
 
-    status.textContent =
-      "ส่งคำขอแล้ว กรุณาตรวจสอบ Google Sheets เพื่อยืนยันการบันทึก";
-    document.getElementById("peerForm").reset();
+    showToast("ส่งผลประเมินเรียบร้อยแล้ว");
 
   } catch (error) {
-    status.textContent = "ส่งไม่สำเร็จ กรุณาลองใหม่";
-  } finally {
-    button.disabled = false;
+    showToast("ส่งข้อมูลไม่สำเร็จ กรุณาลองใหม่");
   }
 });
+
 </script>
 </body>
 </html>
