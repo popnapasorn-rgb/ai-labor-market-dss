@@ -122,7 +122,19 @@ textarea{width:100%;min-height:78px;border:1px solid var(--line);border-radius:9
 <label for="studentId">รหัสนักศึกษา / รหัสผู้ทดลอง</label>
 <input id="studentId" required maxlength="40" placeholder="กรอกรหัสผู้ทดลอง">
 </div>
-<button class="primary wide" type="submit">ไปต่อ (เริ่มใช้งาน) →</button>
+
+<button class="primary wide" type="button" onclick="
+  const name = document.getElementById('fullName').value.trim();
+  const sid = document.getElementById('studentId').value.trim();
+
+  if (!name || !sid) {
+    alert('กรุณากรอกชื่อและรหัสให้ครบ');
+  } else {
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('dashboard').classList.remove('hidden');
+    document.getElementById('userChip').textContent = name + ' (' + sid + ')';
+  }
+">ไปต่อ (เริ่มใช้งาน) →</button>
 </form>
 <p class="note">ข้อมูลนี้ใช้เพื่อระบุผู้ทดลองและเชื่อมโยงผลการประเมินเท่านั้น</p>
 </div>
