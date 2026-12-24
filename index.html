@@ -71,6 +71,38 @@ textarea{width:100%;min-height:78px;border:1px solid var(--line);border-radius:9
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172554;color:white;padding:12px 18px;border-radius:10px;z-index:50;font-size:13px}
 @media(max-width:850px){.metrics{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.heading{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.wrap{padding:0 13px 35px;margin:18px auto}.top-inner{padding:12px 14px}.brand{font-size:17px}.user-chip{font-size:11px}.heading h1{font-size:22px}.panel{padding:15px}.course-grid,.eval-grid{grid-template-columns:1fr}.metrics{gap:9px}.metric{padding:13px}.metric strong{font-size:24px}}
+.score-buttons {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.score-btn {
+  padding: 13px 5px;
+  border: 1px solid #dbe3ef;
+  border-radius: 10px;
+  background: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.score-btn:hover {
+  background: #eaf2ff;
+  border-color: #3978e8;
+}
+
+.score-btn.selected {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+#selectedScore {
+  font-weight: bold;
+  color: #2563eb;
+}
 </style>
 </head>
 <body>
@@ -161,23 +193,23 @@ textarea{width:100%;min-height:78px;border:1px solid var(--line);border-radius:9
 <div class="section-title"><h2>4. ประเมินการใช้งานระบบ</h2><span class="pill">สำหรับผู้ทดลอง</span></div>
 <p class="desc">หลังทดลองใช้งาน กรุณาประเมินความพึงพอใจต่อเว็บไซต์โดยรวม (0–10 คะแนน)</p>
 <div class="eval-item">
-  <label for="overallRating">
-    โดยรวมแล้ว คุณพึงพอใจต่อระบบ AI Ready DSS มากน้อยเพียงใด?
-  </label>
-  <select id="overallRating" required>
-    <option value="">เลือกคะแนน</option>
-    <option value="0">0 - ไม่พึงพอใจเลย</option>
-    <option value="1">1</option>
-    <option value="2">2</option>
-    <option value="3">3</option>
-    <option value="4">4</option>
-    <option value="5">5</option>
-    <option value="6">6</option>
-    <option value="7">7</option>
-    <option value="8">8</option>
-    <option value="9">9</option>
-    <option value="10">10 - พึงพอใจมากที่สุด</option>
-  </select>
+  <label>โดยรวมแล้ว คุณพึงพอใจต่อระบบ AI Ready DSS มากน้อยเพียงใด?</label>
+
+  <div class="score-buttons">
+    <button type="button" class="score-btn" data-score="0">0</button>
+    <button type="button" class="score-btn" data-score="1">1</button>
+    <button type="button" class="score-btn" data-score="2">2</button>
+    <button type="button" class="score-btn" data-score="3">3</button>
+    <button type="button" class="score-btn" data-score="4">4</button>
+    <button type="button" class="score-btn" data-score="5">5</button>
+    <button type="button" class="score-btn" data-score="6">6</button>
+    <button type="button" class="score-btn" data-score="7">7</button>
+    <button type="button" class="score-btn" data-score="8">8</button>
+    <button type="button" class="score-btn" data-score="9">9</button>
+    <button type="button" class="score-btn" data-score="10">10</button>
+  </div>
+
+  <input type="hidden" id="overallRating" value="">
 </div>
 
 <div class="field"><label for="comment">ข้อเสนอแนะเพิ่มเติม (ถ้ามี)</label><textarea id="comment" placeholder="เขียนข้อเสนอแนะเพื่อปรับปรุงเว็บไซต์..."></textarea></div>
@@ -391,6 +423,21 @@ document.getElementById("submitEval").addEventListener("click", async () => {
   }
 });
 
+  document.querySelectorAll(".score-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    const score = button.dataset.score;
+
+    document.getElementById("overallRating").value = score;
+    document.getElementById("selectedScore").textContent =
+      "คะแนนที่เลือก: " + score + " / 10";
+
+    document.querySelectorAll(".score-btn").forEach(btn => {
+      btn.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+  });
+});
 </script>
 </body>
 </html>
