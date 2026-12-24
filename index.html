@@ -400,10 +400,16 @@ updateDashboard();
 
 
 document.getElementById("submitEval").addEventListener("click", async () => {
-  if (!participant || !studentId) {
-    showToast("กรุณาลงทะเบียนก่อนส่งผลประเมิน");
-    return;
-  }
+  const participant =
+  localStorage.getItem("aiReadyParticipant") || "";
+
+const studentId =
+  localStorage.getItem("aiReadyStudentId") || "";
+
+if (!participant.trim() || !studentId.trim()) {
+  showToast("กรุณาลงทะเบียนก่อนส่งผลประเมิน");
+  return;
+}
 
   const rating = document.getElementById("overallRating").value;
 
