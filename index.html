@@ -124,28 +124,11 @@ textarea{width:100%;min-height:78px;border:1px solid var(--line);border-radius:9
 </div>
 
 
-<button class="primary wide" type="button" onclick="
-const name = document.getElementById('fullName').value.trim();
-const sid = document.getElementById('studentId').value.trim();
-
-if (!name || !sid) {
-  alert('กรุณากรอกชื่อและรหัสให้ครบ');
-  return;
-}
-
-window.participant = name;
-window.studentId = sid;
-
-localStorage.setItem('aiReadyParticipant', name);
-localStorage.setItem('aiReadyStudentId', sid);
-
-document.getElementById('loginScreen').classList.add('hidden');
-document.getElementById('dashboard').classList.remove('hidden');
-document.getElementById('userChip').textContent = name + ' (' + sid + ')';
-
-window.scrollTo(0, 0);
-">
-ไปต่อ (เริ่มใช้งาน) →
+<button
+  class="primary wide"
+  type="button"
+  id="startBtn">
+  ไปต่อ (เริ่มใช้งาน) →
 </button>
 
 </form>
@@ -489,7 +472,31 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
   document.getElementById("userChip").textContent =
     fullName + " (" + studentId + ")";
 });
+document.getElementById("startBtn").addEventListener("click", function () {
 
+  const name = document.getElementById("fullName").value.trim();
+  const sid = document.getElementById("studentId").value.trim();
+
+  if (!name || !sid) {
+    alert("กรุณากรอกชื่อและรหัสให้ครบ");
+    return;
+  }
+
+  window.participant = name;
+  window.studentId = sid;
+
+  localStorage.setItem("aiReadyParticipant", name);
+  localStorage.setItem("aiReadyStudentId", sid);
+
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  document.getElementById("userChip").textContent =
+    name + " (" + sid + ")";
+
+  window.scrollTo(0, 0);
+
+});
 </script>
 </body>
 </html>
