@@ -438,8 +438,10 @@ showToast("ส่งแบบประเมินเรียบร้อยแ
     const score = button.dataset.score;
 
     document.getElementById("overallRating").value = score;
-    document.getElementById("selectedScore").textContent =
-      "คะแนนที่เลือก: " + score + " / 10";
+ const selectedScoreEl = document.getElementById("selectedScore");
+if (selectedScoreEl) {
+  selectedScoreEl.textContent = "คะแนนที่เลือก: " + score + " / 10";
+}
 
     document.querySelectorAll(".score-btn").forEach(btn => {
       btn.classList.remove("selected");
