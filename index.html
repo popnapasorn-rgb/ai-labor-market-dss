@@ -126,6 +126,11 @@ textarea{width:100%;min-height:78px;border:1px solid var(--line);border-radius:9
 <button class="primary wide" type="button" onclick="
   const name = document.getElementById('fullName').value.trim();
   const sid = document.getElementById('studentId').value.trim();
+  window.participant = name;
+window.studentId = sid;
+
+localStorage.setItem("aiReadyParticipant", name);
+localStorage.setItem("aiReadyStudentId", sid);
 
   if (!name || !sid) {
     alert('กรุณากรอกชื่อและรหัสให้ครบ');
