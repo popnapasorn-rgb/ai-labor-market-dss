@@ -437,10 +437,12 @@ showToast("ส่งแบบประเมินเรียบร้อยแ
   button.addEventListener("click", () => {
     const score = button.dataset.score;
 
-    document.getElementById("overallRating").value = score;
- const selectedScoreEl = document.getElementById("selectedScore");
+document.getElementById("overallRating").value = score;
+
+const selectedScoreEl = document.getElementById("selectedScore");
+
 if (selectedScoreEl) {
-  selectedScoreEl.textContent = "คะแนนที่เลือก: " + score + " / 10";
+    selectedScoreEl.textContent = "คะแนนที่เลือก: " + score + " / 10";
 }
 
     document.querySelectorAll(".score-btn").forEach(btn => {
