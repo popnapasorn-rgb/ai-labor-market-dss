@@ -438,6 +438,25 @@ document.getElementById("submitEval").addEventListener("click", async () => {
     button.classList.add("selected");
   });
 });
+  
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const fullName = document.getElementById("fullName").value.trim();
+  const studentId = document.getElementById("studentId").value.trim();
+
+  if (!fullName || !studentId) {
+    alert("กรุณากรอกข้อมูลให้ครบทั้งสองช่อง");
+    return;
+  }
+
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  document.getElementById("userChip").textContent =
+    fullName + " (" + studentId + ")";
+});
+
 </script>
 </body>
 </html>
